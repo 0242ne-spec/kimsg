@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* 브랜드 컬러 — 더불어민주당 블루 계열 */
+  --color-brand-50: #eef1fb;
+  --color-brand-100: #d8dff5;
+  --color-brand-200: #b3c0ea;
+  --color-brand-300: #8598da;
+  --color-brand-400: #4f68bf;
+  --color-brand-500: #2b41a0;
+  --color-brand-600: #1c2f87;
+  --color-brand-700: #152484;
+  --color-brand-800: #101c66;
+  --color-brand-900: #0b1447;
+
+  --color-ink: #14171f;
+  --color-muted: #5b6373;
+  --color-line: #e3e6ee;
+  --color-surface: #f6f7fb;
+
+  --font-sans:
+    var(--font-noto-sans-kr), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+  }
+
+  /* 키보드 접근성: 포커스 링을 항상 뚜렷하게 */
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  /* 스크린리더 전용 텍스트 (본문 바로가기 링크 등) */
+  .sr-only-focusable {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+  }
+  .sr-only-focusable:focus {
+    left: 0;
+  }
+}
